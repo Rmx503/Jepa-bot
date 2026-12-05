@@ -1,33 +1,20 @@
-name: Sonoro Bot
-on:
-  workflow_dispatch:
+name: Run bot
+on: workflow_dispatch
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
-      - run: sudo apt-get install -y ffmpeg
+          node-version: 20
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: npm install
-      - name: Restaurar sesion
+      - name: Restaurar sesión
         run: |
           mkdir -p auth
-          if [ -n "${{ secrets.WA_SESSION }}" ]; then
-            echo "${{ secrets.WA_SESSION }}" | base64 -d | tar -xz -C auth/
-          fi
-      - name: Correr bot
+          echo "$WA_SESSION" | base64 -d > auth/creds.json
         env:
-          BOT_NAME: Jepa Bot
-          OWNER_NUMBERS: ${{ secrets.OWNER_NUMBERS }}
-          PACK_NAME: Jepa Bot
-          PACK_AUTHOR: Josue
-          PUBLIC_MODE: 'true'
-          PUBLIC_GROUPS: 'true'
-          AUTO_PLAY_DEFAULT: 'true'
-          REACTIONS: 'true'
-          MAX_JOBS: '2'
-        run: node src/index.js
+          WA_SESSION: ${{ secrets.WA_SESSION }}
+      - run: node index.js
