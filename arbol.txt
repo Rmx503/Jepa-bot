@@ -1,0 +1,6 @@
+Listado de rutas de carpetas para el volumen Windows-SSD
+El número de serie del volumen es 9AD3-D975
+C:\RUTA\DE\CARPETA
+Ruta de acceso no válida: \RUTA\DE\CARPETA
+No existe ninguna subcarpeta 
+

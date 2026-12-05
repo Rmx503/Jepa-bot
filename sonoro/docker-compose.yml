@@ -1,0 +1,13 @@
+services:
+  sticker-bot:
+    build: .
+    container_name: sticker-sonoro-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      API_HOST: 0.0.0.0            # dentro del contenedor; el puerto solo se publica en 127.0.0.1
+    ports:
+      - "127.0.0.1:8787:8787"      # API de control (solo accesible desde este equipo)
+    volumes:
+      - ./bot-data:/data           # sesión de WhatsApp + base de datos + audios
+    tty: true                      # para ver el QR con: docker compose logs -f

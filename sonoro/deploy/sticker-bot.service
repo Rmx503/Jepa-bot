@@ -1,0 +1,39 @@
+[Unit]
+Description=Sticker Sonoro Bot (WhatsApp)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=stickerbot
+Group=stickerbot
+WorkingDirectory=@APP@
+ExecStart=@NODE@ src/index.js
+Restart=always
+RestartSec=10
+Environment=NODE_ENV=production
+
+# Encierro: el código es solo de lectura; escribe únicamente su sesión y sus datos.
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=@DATA@
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0027
+MemoryMax=1G
+CPUQuota=100%
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+node_modules
+auth
+data
+bot-data
+.env
+.git
+test

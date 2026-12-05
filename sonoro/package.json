@@ -1,0 +1,38 @@
+{
+  "name": "sticker-audio-bot",
+  "version": "1.0.0",
+  "description": "Bot de WhatsApp para crear stickers (estáticos, animados y SONOROS) que cumplen las especificaciones de WhatsApp.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "sticker-audio-bot": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "check": "node src/check.js",
+    "audit": "npm audit --omit=dev && npm audit signatures",
+    "token": "node src/tools/token.js",
+    "capturas": "node src/tools/capturas.js"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "stickers",
+    "baileys",
+    "sticker-sonoro",
+    "voice-note"
+  ],
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@whiskeysockets/baileys": "7.0.0-rc14",
+    "pino": "10.4.0",
+    "qrcode-terminal": "0.12.0",
+    "sharp": "0.35.6"
+  }
+}
